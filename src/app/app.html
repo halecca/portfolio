@@ -13,6 +13,20 @@
 
     <a class="header-cta" [href]="'mailto:' + site.email">Hablemos</a>
 
+    <button class="theme-toggle" type="button" (click)="toggleTheme()" [attr.aria-pressed]="theme() === 'light'" [attr.aria-label]="theme() === 'light' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'">
+      <span class="sr-only">{{ theme() === 'light' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro' }}</span>
+      @if (theme() === 'light') {
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z" />
+        </svg>
+      } @else {
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.2" />
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" />
+        </svg>
+      }
+    </button>
+
     <button
       class="menu-toggle"
       type="button"
@@ -30,26 +44,36 @@
       <a [href]="'#' + item.id" (click)="closeMenu()">{{ item.label }}</a>
     }
     <a class="mobile-cta" [href]="'mailto:' + site.email" (click)="closeMenu()">Hablemos</a>
+    <button class="theme-toggle is-mobile" type="button" (click)="toggleTheme()" [attr.aria-pressed]="theme() === 'light'" [attr.aria-label]="theme() === 'light' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="theme-icon">
+        <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z" />
+      </svg>
+      <span>{{ theme() === 'light' ? 'Modo oscuro' : 'Modo claro' }}</span>
+    </button>
   </div>
 </header>
 
 <main id="top">
   <section class="hero shell" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="hero-status">
-        <span class="dot" aria-hidden="true"></span>
-        Abierto a nuevos proyectos
-      </p>
-      <h1 id="hero-title">
-        {{ headline.lead }}
-        <em>{{ headline.accent }}</em>
-      </h1>
+      <h1 id="hero-title">{{ headline.lead }}</h1>
       <p class="hero-intro">{{ headline.intro }}</p>
+
+      <ul class="hero-tech" aria-label="Tecnologías">
+        @for (key of heroTech; track key) {
+          @if (icons[key]; as icon) {
+            <li>
+              <svg viewBox="0 0 24 24" role="img" [attr.aria-label]="icon.title">
+                <path [attr.d]="icon.path" />
+              </svg>
+              <span class="hero-tech-tip" aria-hidden="true">{{ icon.title }}</span>
+            </li>
+          }
+        }
+      </ul>
+
       <div class="hero-actions">
-        <a class="btn btn-primary" [href]="site.product.url" target="_blank" rel="noopener">
-          Ver Touristely en vivo
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" /></svg>
-        </a>
+        <a class="btn btn-primary" href="#proyectos">Ver proyectos</a>
         <a class="btn btn-ghost" [href]="'mailto:' + site.email">Escríbeme</a>
       </div>
     </div>
@@ -97,15 +121,24 @@
   <section id="tecnologias" class="section shell" aria-labelledby="stack-title">
     <div class="section-head">
       <h2 id="stack-title">Tecnologías</h2>
-      <p class="section-note">Las que uso de verdad en Touristely, no las que he visto una vez.</p>
+      <p class="section-note">Las que uso de verdad, no las que he visto una vez.</p>
     </div>
     <ul class="stack-grid">
       @for (group of stack; track group.group) {
-        <li class="stack-card">
+        <li class="stack-card" [class.is-wide]="$index < 2">
           <h3>{{ group.group }}</h3>
-          <ul>
-            @for (item of group.items; track item) {
-              <li>{{ item }}</li>
+          <ul class="tech-list">
+            @for (item of group.items; track item.name) {
+              <li class="tech">
+                @if (item.icon && icons[item.icon]; as icon) {
+                  <svg class="tech-icon" viewBox="0 0 24 24" role="img" [attr.aria-label]="icon.title">
+                    <path [attr.d]="icon.path" />
+                  </svg>
+                } @else {
+                  <span class="tech-mono" aria-hidden="true">{{ item.name.charAt(0) }}</span>
+                }
+                <span class="tech-name">{{ item.name }}</span>
+              </li>
             }
           </ul>
         </li>
@@ -122,44 +155,28 @@
     <article class="project">
       <div class="project-intro">
         <div class="project-title-row">
-          <h3>{{ project.title }}</h3>
+          <div class="project-title">
+            <img class="project-logo" src="touristely-logo.svg" alt="" width="44" height="44" />
+            <h3>{{ project.title }}</h3>
+          </div>
           <a class="btn btn-primary btn-sm" [href]="project.url" target="_blank" rel="noopener">
             Abrir el sitio
             <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" /></svg>
           </a>
         </div>
-        <p class="project-tagline">{{ project.tagline }}</p>
+        <p class="project-purpose">{{ project.purpose }}</p>
         @for (paragraph of project.body; track $index) {
           <p class="project-body">{{ paragraph }}</p>
         }
-        <ul class="project-stack">
-          @for (tech of project.stack; track tech) {
-            <li>{{ tech }}</li>
-          }
-        </ul>
       </div>
 
       <div class="project-detail">
-        <ul class="project-facts">
-          @for (fact of project.facts; track fact.label) {
-            <li>
-              <strong>{{ fact.value }}</strong>
-              <span>{{ fact.label }}</span>
-            </li>
+        <h4>Tecnologías</h4>
+        <ul class="project-stack">
+          @for (tech of project.stack; track tech.name) {
+            <li><app-tech-chip [name]="tech.name" [icon]="tech.icon" /></li>
           }
         </ul>
-
-        <div class="chain">
-          <h4>Orden de fuentes por componente</h4>
-          <ul>
-            @for (component of project.components; track component.name) {
-              <li>
-                <span class="chain-name">{{ component.name }}</span>
-                <span class="chain-text">{{ component.chain }}</span>
-              </li>
-            }
-          </ul>
-        </div>
       </div>
     </article>
   </section>
@@ -167,8 +184,8 @@
   <section id="contacto" class="section shell contact" aria-labelledby="contact-title">
     <h2 id="contact-title">¿Hablamos?</h2>
     <p class="contact-lede">
-      Estoy abierto a puestos full stack, contratos y proyectos donde el producto tenga que aguantar de verdad.
-      Escríbeme y te contesto.
+      ¿Tienes una duda, una propuesta o quieres comentar algo del código? Escríbeme a este correo y te respondo.
+      También me encuentras en LinkedIn.
     </p>
     <a class="contact-mail" [href]="'mailto:' + site.email">{{ site.email }}</a>
     <ul class="contact-links">
@@ -190,6 +207,5 @@
 
 <footer class="site-footer shell">
   <span>© {{ year }} {{ site.name }}</span>
-  <span>{{ site.location }}</span>
   <a href="#top">Volver arriba</a>
 </footer>

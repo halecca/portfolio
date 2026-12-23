@@ -35,7 +35,7 @@ Verified facts available for the page:
 - Name: Alexander Echavarria Calle. Location: Madrid, Spain.
 - Current role: MindDen, client CFP Juan XXIII. LinkedIn headline: "Full Stack Software Developer | AI-Driven Development | +6 Años".
 - LinkedIn: https://es.linkedin.com/in/alexanderechavarriacalle (376 followers at the time of writing).
-- Email: alex.haec.4711@gmail.com.
+- Email: contacto@alexecca.es.
 - Product: Touristely, https://touristely.com. Repo `/Users/alex/projects/tly-project/`.
 - Touristely stack: Angular 22 frontend with SSR, PrimeNG, NestJS backend, PostgreSQL with TypeORM, Redis and BullMQ queues, Strapi CMS, Docker Compose deployment, Sentry, Zod, Vitest.
 - Touristely scraping: `playwright-core` over CDP to Browserless, eighteen collectors plus HTTP-only sources (Ryanair, Kiwi GraphQL, Xotelo, Trainline, DiscoverCars, Civitatis, Musement, Tiqets, ComparaBUS, Alsa and others), two isolated browser pools so offer cron jobs never starve interactive searches, per-context proxy rotation and fingerprinting, and a scoring model that orders collectors by success rate, speed, and yield.

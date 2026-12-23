@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
-import { nav, project, site } from './content/site';
+import { headline, nav, project, site } from './content/site';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -12,8 +12,19 @@ describe('App', () => {
     await fixture.whenStable();
     const el = fixture.nativeElement as HTMLElement;
 
-    expect(el.querySelector('h1')?.textContent).toContain('Construyo buscadores');
+    expect(el.querySelector('h1')?.textContent).toContain(headline.lead);
     expect(el.querySelector('.contact-mail')?.getAttribute('href')).toBe(`mailto:${site.email}`);
+  });
+
+  it('keeps Touristely and the location out of the hero', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const hero = (fixture.nativeElement as HTMLElement).querySelector('.hero') as HTMLElement;
+    const text = hero.textContent ?? '';
+
+    expect(text.toLowerCase()).not.toContain('touristely');
+    expect(text).not.toMatch(/Yepes|Toledo|Madrid/);
+    expect(hero.querySelectorAll('.hero-tech svg').length).toBeGreaterThan(5);
   });
 
   it('points every nav link at a section that exists', async () => {
@@ -33,6 +44,20 @@ describe('App', () => {
 
     const hrefs = [...el.querySelectorAll('a')].map((a) => a.getAttribute('href'));
     expect(hrefs).toContain(project.url);
+  });
+
+  it('switches theme and records it on the document', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const toggle = el.querySelector('.theme-toggle') as HTMLButtonElement;
+    const before = document.documentElement.dataset['theme'];
+
+    toggle.click();
+    await fixture.whenStable();
+
+    expect(document.documentElement.dataset['theme']).not.toBe(before);
+    expect(toggle.getAttribute('aria-pressed')).toBe(String(document.documentElement.dataset['theme'] === 'light'));
   });
 
   it('opens and closes the mobile menu', async () => {
