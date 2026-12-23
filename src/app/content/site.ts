@@ -10,8 +10,6 @@ export const site = {
     name: 'Touristely',
     url: 'https://touristely.com',
   },
-  // shortcut: placeholder domain until it is registered; swap before deploy
-  url: 'https://alexanderechavarria.dev',
 } as const;
 
 export const headline = {
