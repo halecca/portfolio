@@ -1,0 +1,195 @@
+<header class="site-header" [class.is-open]="menuOpen()">
+  <div class="shell header-inner">
+    <a class="brand" href="#top" (click)="closeMenu()">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">{{ site.shortName }}</span>
+    </a>
+
+    <nav class="nav" aria-label="Secciones">
+      @for (item of nav; track item.id) {
+        <a [href]="'#' + item.id" (click)="closeMenu()">{{ item.label }}</a>
+      }
+    </nav>
+
+    <a class="header-cta" [href]="'mailto:' + site.email">Hablemos</a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="mobile-nav"
+      (click)="toggleMenu()"
+    >
+      <span class="sr-only">{{ menuOpen() ? 'Cerrar menú' : 'Abrir menú' }}</span>
+      <span class="menu-bars" aria-hidden="true"><i></i><i></i></span>
+    </button>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" [attr.inert]="menuOpen() ? null : ''">
+    @for (item of nav; track item.id) {
+      <a [href]="'#' + item.id" (click)="closeMenu()">{{ item.label }}</a>
+    }
+    <a class="mobile-cta" [href]="'mailto:' + site.email" (click)="closeMenu()">Hablemos</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero shell" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="hero-status">
+        <span class="dot" aria-hidden="true"></span>
+        Abierto a nuevos proyectos
+      </p>
+      <h1 id="hero-title">
+        {{ headline.lead }}
+        <em>{{ headline.accent }}</em>
+      </h1>
+      <p class="hero-intro">{{ headline.intro }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" [href]="site.product.url" target="_blank" rel="noopener">
+          Ver Touristely en vivo
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" /></svg>
+        </a>
+        <a class="btn btn-ghost" [href]="'mailto:' + site.email">Escríbeme</a>
+      </div>
+    </div>
+
+    <dl class="hero-facts">
+      @for (fact of facts; track fact.label) {
+        <div>
+          <dt>{{ fact.label }}</dt>
+          <dd>{{ fact.value }}</dd>
+        </div>
+      }
+    </dl>
+
+    <a class="scroll-cue" href="#sobre-mi">
+      <span>Baja para ver el trabajo</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M3 9l5 5 5-5" /></svg>
+    </a>
+  </section>
+
+  <section id="sobre-mi" class="section shell" aria-labelledby="about-title">
+    <div class="section-head">
+      <h2 id="about-title">{{ about.title }}</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-body">
+        @for (paragraph of about.body; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+        <a class="link-arrow" [href]="site.linkedin" target="_blank" rel="noopener">
+          Perfil de LinkedIn
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+        </a>
+      </div>
+      <ul class="about-practice">
+        @for (item of about.practice; track item.title) {
+          <li>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.body }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="tecnologias" class="section shell" aria-labelledby="stack-title">
+    <div class="section-head">
+      <h2 id="stack-title">Tecnologías</h2>
+      <p class="section-note">Las que uso de verdad en Touristely, no las que he visto una vez.</p>
+    </div>
+    <ul class="stack-grid">
+      @for (group of stack; track group.group) {
+        <li class="stack-card">
+          <h3>{{ group.group }}</h3>
+          <ul>
+            @for (item of group.items; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section id="proyectos" class="section shell" aria-labelledby="work-title">
+    <div class="section-head">
+      <h2 id="work-title">Proyectos</h2>
+      <p class="section-note">Uno, y es el que importa.</p>
+    </div>
+
+    <article class="project">
+      <div class="project-intro">
+        <div class="project-title-row">
+          <h3>{{ project.title }}</h3>
+          <a class="btn btn-primary btn-sm" [href]="project.url" target="_blank" rel="noopener">
+            Abrir el sitio
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" /></svg>
+          </a>
+        </div>
+        <p class="project-tagline">{{ project.tagline }}</p>
+        @for (paragraph of project.body; track $index) {
+          <p class="project-body">{{ paragraph }}</p>
+        }
+        <ul class="project-stack">
+          @for (tech of project.stack; track tech) {
+            <li>{{ tech }}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="project-detail">
+        <ul class="project-facts">
+          @for (fact of project.facts; track fact.label) {
+            <li>
+              <strong>{{ fact.value }}</strong>
+              <span>{{ fact.label }}</span>
+            </li>
+          }
+        </ul>
+
+        <div class="chain">
+          <h4>Orden de fuentes por componente</h4>
+          <ul>
+            @for (component of project.components; track component.name) {
+              <li>
+                <span class="chain-name">{{ component.name }}</span>
+                <span class="chain-text">{{ component.chain }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="contacto" class="section shell contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">¿Hablamos?</h2>
+    <p class="contact-lede">
+      Estoy abierto a puestos full stack, contratos y proyectos donde el producto tenga que aguantar de verdad.
+      Escríbeme y te contesto.
+    </p>
+    <a class="contact-mail" [href]="'mailto:' + site.email">{{ site.email }}</a>
+    <ul class="contact-links">
+      <li>
+        <a [href]="site.linkedin" target="_blank" rel="noopener">
+          LinkedIn
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" /></svg>
+        </a>
+      </li>
+      <li>
+        <a [href]="site.product.url" target="_blank" rel="noopener">
+          Touristely
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" /></svg>
+        </a>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer shell">
+  <span>© {{ year }} {{ site.name }}</span>
+  <span>{{ site.location }}</span>
+  <a href="#top">Volver arriba</a>
+</footer>
