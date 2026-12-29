@@ -53,7 +53,6 @@
   flex: none;
   width: auto;
   height: 1.15rem;
-  color: var(--accent);
 }
 
 .nav {
@@ -693,7 +692,7 @@ h2 {
 }
 
 .contact-mail:hover {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .contact-mail:active {
@@ -824,7 +823,7 @@ h2 {
   }
 
   .mobile-nav .mobile-cta {
-    color: var(--accent);
+    color: var(--accent-text);
     border-bottom: 0;
     font-weight: 500;
   }

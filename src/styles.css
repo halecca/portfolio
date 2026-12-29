@@ -9,18 +9,19 @@
 :root,
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0c0c10;
-  --bg-raised: #121218;
-  --bg-sunken: #08080b;
-  --line: rgba(255, 255, 255, 0.09);
-  --line-strong: rgba(255, 255, 255, 0.18);
-  --fg: #f4f3ef;
-  --fg-muted: #a5a4b0;
-  --fg-dim: #8d8c9b;
+  --bg: #0f172a;
+  --bg-raised: #1e293b;
+  --bg-sunken: #0b1220;
+  --line: rgba(100, 116, 139, 0.28);
+  --line-strong: rgba(100, 116, 139, 0.5);
+  --fg: #ffffff;
+  --fg-muted: rgba(255, 255, 255, 0.72);
+  --fg-dim: rgba(255, 255, 255, 0.56);
   --accent: #22d3ee;
-  --accent-soft: rgba(34, 211, 238, 0.12);
-  --accent-ink: #04202a;
-  --accent-hover: #5ee0f2;
+  --accent-soft: rgba(34, 211, 238, 0.14);
+  --accent-ink: #0f172a;
+  --accent-hover: #67e8f9;
+  --accent-text: #22d3ee;
   --radius: 14px;
   --radius-sm: 9px;
   --gutter: clamp(1.25rem, 4vw, 4rem);
@@ -59,18 +60,19 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f7f8f9;
+  --bg: #ffffff;
   --bg-raised: #ffffff;
-  --bg-sunken: #eef0f2;
-  --line: rgba(16, 18, 22, 0.11);
-  --line-strong: rgba(16, 18, 22, 0.22);
-  --fg: #14161a;
-  --fg-muted: #4d5360;
-  --fg-dim: #5c626f;
-  --accent: #0e7490;
-  --accent-soft: rgba(14, 116, 144, 0.1);
-  --accent-ink: #ffffff;
-  --accent-hover: #0b5f78;
+  --bg-sunken: rgba(100, 116, 139, 0.1);
+  --line: rgba(15, 23, 42, 0.12);
+  --line-strong: rgba(15, 23, 42, 0.24);
+  --fg: #0f172a;
+  --fg-muted: #64748b;
+  --fg-dim: #64748b;
+  --accent: #22d3ee;
+  --accent-soft: rgba(34, 211, 238, 0.16);
+  --accent-ink: #0f172a;
+  --accent-hover: #0ea5e9;
+  --accent-text: #0f172a;
 }
 
 *,
@@ -122,14 +124,14 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-text);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
 /* A ring on the accent surface needs a gap in the page colour to stay visible. */
 :where(.btn-primary):focus-visible {
-  outline-color: var(--accent);
+  outline-color: var(--accent-text);
   outline-offset: 2px;
   box-shadow: 0 0 0 5px var(--bg);
 }
